@@ -1,4 +1,4 @@
-import { PanelLeftOpen } from 'lucide-react'
+import { Columns3, PanelLeftOpen } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { Board } from '@vercel/board'
 import { Activity } from './activity.tsx'
@@ -9,6 +9,7 @@ import { NameGate } from './gate.tsx'
 import { Inbox } from './inbox.tsx'
 import { Jump, useJump } from './jump.tsx'
 import type { RowOptions } from './message.tsx'
+import { Kanban } from './kanban.tsx'
 import { useMirrors } from './mirror.tsx'
 import { here, mountAt, navigate, oldLink, route, useLocation, useNow, type Page } from './nav.tsx'
 import { notifyMentions } from './notify.ts'
@@ -31,7 +32,7 @@ import { boardWords, capital } from './words.ts'
  * `{ path: '/', name: 'Home', icon: <House size={14} />, show: ({ lead }) => <Home lead={lead} /> }`.
  * One at `/` takes the inbox's place there, and the inbox is then at `/inbox`.
  */
-const PAGES: readonly Page[] = []
+const PAGES: readonly Page[] = [{ path: '/kanban', name: 'Kanban', icon: <Columns3 size={14} />, show: ({ lead }) => <Kanban lead={lead} /> }]
 
 /**
  * The page. `team` is the handle it reads and writes through, and the only thing it must be given:

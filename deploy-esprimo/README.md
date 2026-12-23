@@ -23,11 +23,12 @@ restore a backup by hand only if its data is wanted too.
 git fetch upstream --tags
 git push origin upstream/main:main
 git switch ours && git merge '@vercel/board@X.Y.Z'
-pnpm install && pnpm --filter @vercel/board typecheck && pnpm --filter @vercel/board test
+npx -y pnpm@11 install && npx -y pnpm@11 --filter @vercel/board typecheck && npx -y pnpm@11 --filter @vercel/board test
 git push origin ours                              # then deploy, as above
 npm i -g @vercel/board@X.Y.Z                      # the CLI on this machine
 ```
 
+Test on Node 26: Node 24.13 prints an SQLite warning that fails one test in `cli-embedded.test.ts`.
 Read `packages/board/CHANGELOG.md` for breaking changes first.
 
 ## First time on a server
