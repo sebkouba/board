@@ -1,0 +1,14 @@
+# vb serve listens on 127.0.0.1:4100 only (host network), and only `tailscale serve` forwards to it.
+# BOARD_IMAGE and BOARD_TAILSCALE come from ~/board/.env on the server, not from this public repo.
+name: board
+services:
+  board:
+    image: ${BOARD_IMAGE:?run deploy.sh}
+    container_name: board
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    command: ["serve", "--dir", "/data", "--port", "4100", "--no-open", "--tailscale", "${BOARD_TAILSCALE:?host:port of tailscale serve}"]
+    volumes:
+      - ./data:/data
+      - ./config:/home/seb/.config/board
